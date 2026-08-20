@@ -1,0 +1,22 @@
+/* GovFlow AI - global styles */
+
+:root {
+    --govflow-primary: #1d4ed8;
+    --govflow-primary-dark: #1e40af;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.navbar.bg-primary {
+    background-color: var(--govflow-primary) !important;
+}
+
+.card {
+    border-radius: 0.75rem;
+}
+
+.card .card-title {
+    font-size: 1.05rem;
+}
