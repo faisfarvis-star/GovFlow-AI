@@ -11,6 +11,8 @@ or (Flask CLI):
 from flask import Flask, render_template
 
 from config import Config
+from extensions import db, migrate
+import models  # noqa: F401  (register models with SQLAlchemy metadata)
 
 
 def create_app(config_class=Config):
@@ -18,6 +20,13 @@ def create_app(config_class=Config):
     blueprints, extensions and routes as the project grows."""
     app = Flask(__name__)
     app.config.from_object(config_class)
+
+    db.init_app(app)
+    migrate.init_app(app, db)
+
+    from commands import seed_command
+
+    app.cli.add_command(seed_command)
 
     @app.route("/")
     def index():
